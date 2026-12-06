@@ -11,15 +11,21 @@ namespace ScaleAndSteel.Core
         [SerializeField] private float searchRadius = 10f;
         [SerializeField] private LayerMask enemyLayer;
 
+        private PlayerHealth _playerHealth;
         private float _cooldownTimer;
 
         private void Awake()
         {
             if (firePoint == null) firePoint = transform;
+            _playerHealth = GetComponentInParent<PlayerHealth>();
+            if (_playerHealth == null) _playerHealth = GetComponent<PlayerHealth>();
         }
 
         private void Update()
         {
+            if (_playerHealth != null && _playerHealth.IsDead) return;
+            if (GameManager.Instance != null && GameManager.Instance.CurrentState != RunState.Playing) return;
+
             _cooldownTimer -= Time.deltaTime;
             if (_cooldownTimer > 0f) return;
 

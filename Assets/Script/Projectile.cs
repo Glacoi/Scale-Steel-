@@ -32,6 +32,8 @@ namespace ScaleAndSteel.Core
 
         private void OnTriggerEnter2D(Collider2D other)
         {
+            if (other.CompareTag("Player")) return;
+
             if (other.TryGetComponent<IDamageable>(out var target))
             {
                 target.TakeDamage(damage);

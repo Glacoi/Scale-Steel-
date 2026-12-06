@@ -14,9 +14,10 @@ namespace ScaleAndSteel.Core
         [SerializeField] private string animStateParam = "AnimState";
         [SerializeField] private string groundedParam = "Grounded";
         [SerializeField] private int idleStateValue = 0;
-        [SerializeField] private int runStateValue = 2;
+        [SerializeField] private int runStateValue = 1;
 
         private Rigidbody2D _rb;
+        private PlayerHealth _health;
         private Vector2 _moveInput;
         private bool _hasAnimState;
         private bool _hasGrounded;
@@ -24,6 +25,7 @@ namespace ScaleAndSteel.Core
         private void Awake()
         {
             _rb = GetComponent<Rigidbody2D>();
+            _health = GetComponent<PlayerHealth>();
             if (animator == null) animator = GetComponent<Animator>();
             CacheParameters();
         }
@@ -47,6 +49,12 @@ namespace ScaleAndSteel.Core
 
         private void Update()
         {
+            if (_health != null && _health.IsDead)
+            {
+                _moveInput = Vector2.zero;
+                return;
+            }
+
             float x = Input.GetAxisRaw("Horizontal");
             float y = Input.GetAxisRaw("Vertical");
             _moveInput = new Vector2(x, y).normalized;
@@ -67,6 +75,12 @@ namespace ScaleAndSteel.Core
 
         private void FixedUpdate()
         {
+            if (_health != null && _health.IsDead)
+            {
+                _rb.linearVelocity = Vector2.zero;
+                return;
+            }
+
             _rb.linearVelocity = _moveInput * moveSpeed;
         }
     }
