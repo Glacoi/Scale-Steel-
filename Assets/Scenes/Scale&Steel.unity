@@ -22197,7 +22197,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1424295133}
   m_Layer: 0
-  m_Name: SCENE
+  m_Name: Scene
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23825,7 +23825,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1521144200}
   m_Layer: 0
-  m_Name: RENDERING
+  m_Name: Rendering
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
