@@ -47,11 +47,21 @@ namespace ScaleAndSteel.Core
             if (_hasGrounded) animator.SetBool(groundedParam, true);
         }
 
+        private bool IsMovementLocked()
+        {
+            if (_health != null && _health.IsDead) return true;
+            if (GameManager.Instance != null && GameManager.Instance.CurrentState != RunState.Playing)
+                return true;
+            return false;
+        }
+
         private void Update()
         {
-            if (_health != null && _health.IsDead)
+            if (IsMovementLocked())
             {
                 _moveInput = Vector2.zero;
+                if (animator != null && _hasAnimState)
+                    animator.SetInteger(animStateParam, idleStateValue);
                 return;
             }
 
@@ -75,7 +85,7 @@ namespace ScaleAndSteel.Core
 
         private void FixedUpdate()
         {
-            if (_health != null && _health.IsDead)
+            if (IsMovementLocked())
             {
                 _rb.linearVelocity = Vector2.zero;
                 return;
