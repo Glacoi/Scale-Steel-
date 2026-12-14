@@ -102,10 +102,17 @@ namespace ScaleAndSteel.Core
         {
             if (timerText != null && GameManager.Instance != null)
             {
-                float remaining = GameManager.Instance.RemainingTime;
-                int minutes = Mathf.FloorToInt(remaining / 60f);
-                int seconds = Mathf.FloorToInt(remaining % 60f);
-                timerText.text = $"{minutes:00}:{seconds:00}";
+                if (GameManager.Instance.CurrentState == RunState.BossFight)
+                {
+                    timerText.text = "DEFEAT THE BOSS!";
+                }
+                else
+                {
+                    float remaining = GameManager.Instance.RemainingTime;
+                    int minutes = Mathf.FloorToInt(remaining / 60f);
+                    int seconds = Mathf.FloorToInt(remaining % 60f);
+                    timerText.text = $"{minutes:00}:{seconds:00}";
+                }
             }
         }
 

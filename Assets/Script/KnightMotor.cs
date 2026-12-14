@@ -47,11 +47,20 @@ namespace ScaleAndSteel.Core
             if (_hasGrounded) animator.SetBool(groundedParam, true);
         }
 
+        public void AddMoveSpeed(float amount)
+        {
+            moveSpeed = Mathf.Max(0.5f, moveSpeed + amount);
+        }
+
         private bool IsMovementLocked()
         {
             if (_health != null && _health.IsDead) return true;
-            if (GameManager.Instance != null && GameManager.Instance.CurrentState != RunState.Playing)
-                return true;
+            if (GameManager.Instance != null)
+            {
+                RunState s = GameManager.Instance.CurrentState;
+                if (s != RunState.Playing && s != RunState.BossFight)
+                    return true;
+            }
             return false;
         }
 

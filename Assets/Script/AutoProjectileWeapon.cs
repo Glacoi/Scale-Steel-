@@ -7,6 +7,7 @@ namespace ScaleAndSteel.Core
         [Header("Weapon Tuning")]
         [SerializeField] private Projectile projectilePrefab;
         [SerializeField] private Transform firePoint;
+        [SerializeField] private float damage = 15f;
         [SerializeField] private float fireInterval = 0.65f;
         [SerializeField] private float searchRadius = 10f;
         [SerializeField] private LayerMask enemyLayer;
@@ -24,7 +25,11 @@ namespace ScaleAndSteel.Core
         private void Update()
         {
             if (_playerHealth != null && _playerHealth.IsDead) return;
-            if (GameManager.Instance != null && GameManager.Instance.CurrentState != RunState.Playing) return;
+            if (GameManager.Instance != null)
+            {
+                RunState state = GameManager.Instance.CurrentState;
+                if (state != RunState.Playing && state != RunState.BossFight) return;
+            }
 
             _cooldownTimer -= Time.deltaTime;
             if (_cooldownTimer > 0f) return;
@@ -35,8 +40,19 @@ namespace ScaleAndSteel.Core
             Vector2 dir = (target.position - firePoint.position).normalized;
             Projectile proj = Instantiate(projectilePrefab, firePoint.position, Quaternion.identity);
             proj.Initialize(dir);
+            proj.SetDamage(damage);
 
             _cooldownTimer = fireInterval;
+        }
+
+        public void AddDamage(float amount)
+        {
+            damage = Mathf.Max(1f, damage + amount);
+        }
+
+        public void MultiplyFireRate(float multiplier)
+        {
+            fireInterval = Mathf.Max(0.1f, fireInterval / Mathf.Max(0.01f, multiplier));
         }
 
         private Transform FindNearestEnemy()

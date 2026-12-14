@@ -17,6 +17,11 @@ namespace ScaleAndSteel.Core
             _rb = GetComponent<Rigidbody2D>();
         }
 
+        public void SetDamage(float newDamage)
+        {
+            damage = Mathf.Max(0f, newDamage);
+        }
+
         public void Initialize(Vector2 direction)
         {
             _direction = direction.normalized;

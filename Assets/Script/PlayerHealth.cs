@@ -69,5 +69,20 @@ namespace ScaleAndSteel.Core
             CurrentHp = Mathf.Min(maxHp, CurrentHp + amount);
             OnHealthChanged?.Invoke(CurrentHp, maxHp);
         }
+
+        public void IncreaseMaxHp(float bonusHp, bool healBonus = true)
+        {
+            if (bonusHp <= 0f) return;
+            maxHp += bonusHp;
+            if (healBonus && !IsDead)
+            {
+                CurrentHp = Mathf.Min(maxHp, CurrentHp + bonusHp);
+            }
+            else
+            {
+                CurrentHp = Mathf.Min(maxHp, CurrentHp);
+            }
+            OnHealthChanged?.Invoke(CurrentHp, maxHp);
+        }
     }
 }
