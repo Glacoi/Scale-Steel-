@@ -171,13 +171,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 802abe4a150648c47a052b836bbe39e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScaleAndSteel.Core.ChaserEnemy
-  moveSpeed: 3
-  maxHp: 250
-  contactDamage: 30
+  moveSpeed: 4
+  maxHp: 2500
+  contactDamage: 40
   xpGemPrefab: {fileID: 2808335588057414631, guid: d64d3cafa5887ef41b46822f038c6c52,
     type: 3}
-  scoreValue: 100
-  goldValue: 5
+  scoreValue: 2000
+  goldValue: 4000
 --- !u!114 &1648376011964982736
 MonoBehaviour:
   m_ObjectHideFlags: 0

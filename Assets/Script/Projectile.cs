@@ -7,10 +7,11 @@ namespace ScaleAndSteel.Core
     {
         [SerializeField] private float speed = 11f;
         [SerializeField] private float damage = 15f;
-        [SerializeField] private float lifeTime = 2.5f;
+        [SerializeField] private float maxRange = 7.5f;
 
         private Rigidbody2D _rb;
         private Vector2 _direction;
+        private Vector2 _startPosition;
 
         private void Awake()
         {
@@ -25,14 +26,20 @@ namespace ScaleAndSteel.Core
         public void Initialize(Vector2 direction)
         {
             _direction = direction.normalized;
+            _startPosition = _rb.position;
             float angle = Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg;
             transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
-            Destroy(gameObject, lifeTime);
         }
 
         private void FixedUpdate()
         {
-            _rb.MovePosition(_rb.position + _direction * (speed * Time.fixedDeltaTime));
+            Vector2 nextPos = _rb.position + _direction * (speed * Time.fixedDeltaTime);
+            _rb.MovePosition(nextPos);
+
+            if (Vector2.Distance(_startPosition, nextPos) >= maxRange)
+            {
+                Destroy(gameObject);
+            }
         }
 
         private void OnTriggerEnter2D(Collider2D other)
