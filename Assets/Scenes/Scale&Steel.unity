@@ -17390,7 +17390,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7e86ceb29e19694da843b7c3d097528, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScaleAndSteel.Core.GameManager
-  runDurationSeconds: 10
+  runDurationSeconds: 180
   playerHealth: {fileID: 684491769}
   endBossPrefab: {fileID: 1648376011964982736, guid: 5b1d46e14948c834fbce63f36d3972a6,
     type: 3}
